@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ninja Network</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="text-center px-8 py-12">
+    <h1>Welcome to the Ninja Network</h1>
+    <p class="">Click the button below to view the list of ninjas</p>
+    <a href="/ninjas" class="btn mt-4 inline-block">
+        Find Ninjas
+    </a>
+</body>
+</html>
