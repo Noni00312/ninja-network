@@ -10,6 +10,7 @@
             type="text" 
             id="name" 
             name="name" 
+            value="{{ old('name') }}"
             required
         >
 
@@ -19,6 +20,7 @@
             type="number" 
             id="skill" 
             name="skill" 
+            value="{{ old('skill') }}"
             required
         >
 
@@ -29,14 +31,14 @@
             id="bio" 
             name="bio" 
             required
-        ></textarea>
+        >{{ old('bio') }}</textarea>
 
         <!-- select a dojo -->
         <label for="dojo_id">Dojo:</label>
         <select id="dojo_id" class="bg-white" name="dojo_id" required>
             <option value="" disabled selected>Select a dojo</option>
             @foreach ( $dojos as $dojo)
-                <option value="{{ $dojo->id }}">
+                <option value="{{ $dojo->id }}" {{ $dojo->id == old('dojo_id') ? 'selected': ''}}>
                     {{ $dojo->name }}
                 </option>
             @endforeach
@@ -45,6 +47,14 @@
         <button type="submit" class="btn mt-4 cursor-pointer bg-red-900">Create Ninja</button>
 
         <!-- validation errors -->
+
+        @if($errors->any())
+            <ul class="bg-red-900 p-4 rounded">
+                @foreach ($errors->all() as $error)
+                    <li class="text-red-100">{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
         
         </form>
 </x-layout>

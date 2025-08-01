@@ -24,3 +24,8 @@ Route::get("/ninjas/{id}", [
 ])->name('ninja.show');
 
 Route::post('/ninjas', [NinjaController::class, 'store'])->name('ninja.store');
+
+
+Route::delete("/ninjas/{id}", [
+    NinjaController::class, 'destroy'//full namespace path
+])->name('ninja.destroy');

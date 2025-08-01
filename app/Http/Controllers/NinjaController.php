@@ -21,8 +21,9 @@ class NinjaController extends Controller
     public function show($id) {
  
         $ninja = Ninja::findOrFail($id);
+        $dojo = Dojo::findOrFail($ninja->dojo_id);
 
-        return view('ninjas.show',["ninja" => $ninja] );
+        return view('ninjas.show',["ninja" => $ninja, "dojo" => $dojo] );
     }
 
 
@@ -42,6 +43,12 @@ class NinjaController extends Controller
         // dd ($validated);
 
         Ninja::create($validated);
+
+        return redirect()->route('ninja.index');
+    }
+
+    public function destroy($id) {
+        Ninja::findOrFail($id)->delete();
 
         return redirect()->route('ninja.index');
     }
