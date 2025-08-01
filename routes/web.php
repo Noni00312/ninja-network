@@ -22,3 +22,5 @@ Route::get("/ninjas/create",[
 Route::get("/ninjas/{id}", [
     NinjaController::class, 'show'//full namespace path
 ])->name('ninja.show');
+
+Route::post('/ninjas', [NinjaController::class, 'store'])->name('ninja.store');

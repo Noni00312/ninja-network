@@ -12,6 +12,7 @@ class Ninja extends Model
         'name',
         'skill',
         'bio',
+        'dojo_id'
     ]; //way to allow user to create or to fill multiple columns at once
     use HasFactory;
 }
